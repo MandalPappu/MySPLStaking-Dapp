@@ -49,6 +49,7 @@ pub(crate) fn handler(ctx: Context<InitializePool>, reward_rate:u64) -> Result<(
     pool.reward_vault = Pubkey::default();
     pool.reward_rate = reward_rate;
     pool.total_staked = 0;
+    pool.reward_budget_remaining = 0;
     pool.last_update = Clock::get()?.unix_timestamp;
     pool.reward_per_token_stored = 0;
 

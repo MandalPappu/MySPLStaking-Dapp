@@ -22,6 +22,9 @@ pub struct StakingPool {
     /// per whole staking token per second.
     pub reward_rate: u64,
 
+    // Rewards funded but not yet emitted
+    pub reward_budget_remaining: u64,
+
     /// Total tokens deposited into the pool.
     pub total_staked: u64,
 

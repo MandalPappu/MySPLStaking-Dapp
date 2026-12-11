@@ -33,4 +33,10 @@ pub mod tkn_staking {
     pub fn initialize_unstake(ctx: Context<Unstake>, amount:u64) -> Result<()> {
         instructions::unstake::handler(ctx, amount)
     }
+    pub fn claim_reward(ctx: Context<ClaimReward>) -> Result<()> {
+        instructions::claim_reward::handler(ctx)
+    }
+    pub fn fund_rewards(ctx: Context<FundRewards>, amount:u64) -> Result<()> {
+        instructions::fund_rewards::handler(ctx, amount)
+    }
 }

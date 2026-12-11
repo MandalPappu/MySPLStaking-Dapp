@@ -71,16 +71,16 @@ pub fn get_pool_state(
 // 5. GET USER STAKE STATE
 // =====================================================
 
-// pub fn get_user_stake_state(
-//     svm: &LiteSVM,
-//     user_stake: &Pubkey,
-// ) -> UserStake {
-//     let account = svm
-//         .get_account(user_stake)
-//         .expect("User stake account not found");
+pub fn get_user_stake_state(
+    svm: &LiteSVM,
+    user_stake: &Pubkey,
+) -> UserStake {
+    let account = svm
+        .get_account(user_stake)
+        .expect("User stake account not found");
 
-//     let mut data: &[u8] = &account.data;
+    let mut data: &[u8] = &account.data;
 
-//     UserStake::try_deserialize(&mut data)
-//         .expect("Failed to deserialize user stake account")
-// }
+    UserStake::try_deserialize(&mut data)
+        .expect("Failed to deserialize user stake account")
+}
