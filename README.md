@@ -152,7 +152,7 @@ Pappu Kumar Mandal
 
 Solana | Rust | Anchor | Web3 Development
 
-<a href= "www.google.com">GitHub</a> · <a href= "">Tweeter</a>
+<a href= "https://github.com/MandalPappu">GitHub</a> · <a href= "https://x.com/PappuKumar85209">Tweeter</a>
 
 
 
