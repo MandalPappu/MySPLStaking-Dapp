@@ -6,7 +6,7 @@ use {
     litesvm::LiteSVM,
     tkn_staking::{
         constants::{POOL_SEED, USER_STAKE_SEED},
-        states::{StakingPool},
+        states::{StakingPool, UserStake},
         ID as PROGRAM_ID
     }
 };

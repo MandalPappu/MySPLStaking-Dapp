@@ -89,13 +89,13 @@ pub fn get_token_balance(
 // 5. GET MINT SUPPLY
 // =====================================================
 
-pub fn get_mint_supply(svm: &mut LiteSVM, mint:&Pubkey) -> u64 {
-    let mint_account = svm.get_account(mint).expect("mint account not found!");
+// pub fn get_mint_supply(svm: &mut LiteSVM, mint:&Pubkey) -> u64 {
+//     let mint_account = svm.get_account(mint).expect("mint account not found!");
 
-    let mint_state = spl_token::state::Mint::unpack(&mint_account.data).expect("Failed to deserialize mint");
+//     let mint_state = spl_token::state::Mint::unpack(&mint_account.data).expect("Failed to deserialize mint");
 
-    mint_state.supply
-}
+//     mint_state.supply
+// }
 
 
 

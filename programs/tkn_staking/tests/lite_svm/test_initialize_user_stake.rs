@@ -103,7 +103,7 @@ fn test_initialize_user_stake_success() {
     assert_eq!(user_stake_state.bump, user_stake_bump);
 
     // Verify pool is unchanged.
-    let pool_state = get_pool_state(&svm, &pool);
+    let pool_state = get_pool_state(&mut svm, &pool);
 
     assert_eq!(pool_state.total_staked, 0);
 }
