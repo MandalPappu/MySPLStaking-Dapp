@@ -31,8 +31,31 @@ pub fn send_transaction(
 ) {
     let message = Message::new_with_blockhash(instructions, Some(&payer.pubkey()), &svm.latest_blockhash());
 
-    let tx = VersionedTransaction::try_new(
-        VersionedMessage::Legacy(message), signers).expect("transaction creation failed!");
+    // Get all required signer public keys.
+    let required_signers = &message.account_keys
+        [..message.header.num_required_signatures as usize];
+    
+    // Include payer and remove duplicate or unnecessary signers.
+    let mut unique_signers: Vec<&Keypair> = Vec::new();
+
+
+    for signer in signers.iter().copied().chain(std::iter::once(payer)) {
+        let signer_pubkey = signer.pubkey();
+
+        if required_signers.contains(&signer_pubkey)
+            && !unique_signers
+                .iter()
+                .any(|existing| existing.pubkey() == signer_pubkey)
+        {
+            unique_signers.push(signer);
+        }
+    }
+
+   let tx = VersionedTransaction::try_new(
+        VersionedMessage::Legacy(message),
+        &unique_signers,
+    )
+    .expect("Transaction creation failed!");
     
     svm.send_transaction(tx).expect("transaction excution failed!");
 }

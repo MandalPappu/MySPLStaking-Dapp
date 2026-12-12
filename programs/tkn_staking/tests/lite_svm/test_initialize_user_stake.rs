@@ -1,20 +1,14 @@
 use {
-    crate::helpers::{
+    crate::helpers::{                //test pass
         accounts::{
-            derive_pool_pda,
-            derive_user_stake_pda,
-            get_pool_state,
-            get_user_stake_state,
+            derive_pool_pda, derive_token_authority_pda, derive_user_stake_pda, get_pool_state, get_user_stake_state
         },
         instructions::{
-            initialize_pool_instruction,
-            initialize_vaults_instruction,
-            initialize_user_stake_instruction,
+            initialize_pool_instruction, initialize_user_stake_instruction, initialize_vaults_instruction
         },
         setup::{send_transaction, setup_svm},
         token::create_mint,
     },
-    anchor_lang::prelude::Pubkey,
     solana_keypair::Keypair,
     solana_signer::Signer,
 };
@@ -33,6 +27,7 @@ fn test_initialize_user_stake_success() {
 
     // Derive pool PDA.
     let (pool, _) = derive_pool_pda(&staking_mint.pubkey());
+    let (token_authority_pda, _) = derive_token_authority_pda(&pool);
 
     // Initialize pool.
     let initialize_pool_ix = initialize_pool_instruction(
@@ -40,7 +35,7 @@ fn test_initialize_user_stake_success() {
         staking_mint.pubkey(),
         reward_mint.pubkey(),
         pool,
-        Pubkey::default(),
+        token_authority_pda,
         1_000,
     );
 
@@ -120,6 +115,7 @@ fn test_initialize_user_stake_twice_should_fail() {
     create_mint(&mut svm, &payer, &reward_mint, 9);
 
     let (pool, _) = derive_pool_pda(&staking_mint.pubkey());
+    let (token_authority_pda, _) = derive_token_authority_pda(&pool);
 
     // Initialize pool.
     let initialize_pool_ix = initialize_pool_instruction(
@@ -127,7 +123,7 @@ fn test_initialize_user_stake_twice_should_fail() {
         staking_mint.pubkey(),
         reward_mint.pubkey(),
         pool,
-        Pubkey::default(),
+        token_authority_pda,
         1_000,
     );
 
